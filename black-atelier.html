@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Black Atelier — Strategy. Retained.</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F5F0EB;
+    --bg-warm: #EDE7DF;
+    --bg-deep: #E5DDD3;
+    --ink: #1A1714;
+    --ink-soft: #4A453E;
+    --ink-muted: #8A847C;
+    --accent: #1A1714;
+    --cream: #FAF8F5;
+    --rule: rgba(26, 23, 20, 0.12);
+    --rule-dark: rgba(26, 23, 20, 0.25);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+    background: var(--bg);
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: var(--ink);
+    color: var(--bg);
+  }
+
+  /* ---- NAV ---- */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    padding: 1.5rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(245, 240, 235, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--rule);
+    transition: all 0.4s ease;
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.35rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .nav-logo span {
+    font-weight: 300;
+    color: var(--ink-muted);
+    margin-left: 0.5rem;
+    font-size: 0.85rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    align-items: center;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    text-decoration: none;
+    transition: color 0.3s;
+    font-weight: 400;
+  }
+
+  .nav-links a:hover { color: var(--ink); }
+
+  .nav-cta {
+    font-size: 0.75rem !important;
+    letter-spacing: 0.12em !important;
+    padding: 0.65rem 1.5rem;
+    border: 1px solid var(--ink);
+    transition: all 0.3s ease !important;
+  }
+
+  .nav-cta:hover {
+    background: var(--ink) !important;
+    color: var(--bg) !important;
+  }
+
+  /* ---- HERO ---- */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 3rem 6rem;
+    position: relative;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 45%;
+    height: 100%;
+    background: var(--bg-warm);
+    z-index: 0;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 900px;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 2rem;
+    font-weight: 400;
+  }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    font-weight: 300;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    margin-bottom: 2.5rem;
+    color: var(--ink);
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    font-weight: 300;
+  }
+
+  .hero-sub {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: var(--ink-soft);
+    max-width: 520px;
+    font-weight: 300;
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 3rem;
+    right: 3rem;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .hero-scroll span {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    writing-mode: vertical-rl;
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 60px;
+    background: var(--ink-muted);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; transform: scaleY(0.6); }
+    50% { opacity: 1; transform: scaleY(1); }
+  }
+
+  /* ---- SECTIONS ---- */
+  section {
+    padding: 8rem 3rem;
+  }
+
+  .section-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 3rem;
+    font-weight: 400;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 1px;
+    background: var(--ink-muted);
+  }
+
+  .section-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 300;
+    line-height: 1.15;
+    margin-bottom: 2rem;
+    max-width: 700px;
+    letter-spacing: -0.01em;
+  }
+
+  .section-body {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--ink-soft);
+    max-width: 560px;
+    font-weight: 300;
+  }
+
+  /* ---- PHILOSOPHY ---- */
+  .philosophy {
+    background: var(--cream);
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .philosophy-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    margin-top: 4rem;
+  }
+
+  .philosophy-item {
+    padding-top: 2rem;
+    border-top: 1px solid var(--rule-dark);
+  }
+
+  .philosophy-item h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 400;
+    margin-bottom: 1.2rem;
+    letter-spacing: -0.01em;
+  }
+
+  .philosophy-item p {
+    font-size: 0.92rem;
+    line-height: 1.75;
+    color: var(--ink-soft);
+    font-weight: 300;
+  }
+
+  /* ---- SERVICES ---- */
+  .services {
+    background: var(--bg);
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 4rem;
+  }
+
+  .service-card {
+    padding: 2.5rem;
+    background: var(--cream);
+    border: 1px solid var(--rule);
+    transition: all 0.4s ease;
+    position: relative;
+  }
+
+  .service-card:hover {
+    background: var(--bg-warm);
+    border-color: var(--rule-dark);
+  }
+
+  .service-num {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--ink-muted);
+    margin-bottom: 1.5rem;
+    font-weight: 400;
+  }
+
+  .service-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.45rem;
+    font-weight: 400;
+    margin-bottom: 1rem;
+    letter-spacing: -0.01em;
+  }
+
+  .service-card p {
+    font-size: 0.88rem;
+    line-height: 1.7;
+    color: var(--ink-soft);
+    font-weight: 300;
+  }
+
+  /* ---- RETAINED MODEL ---- */
+  .retained {
+    background: var(--ink);
+    color: var(--bg);
+  }
+
+  .retained .section-label { color: rgba(245, 240, 235, 0.4); }
+  .retained .section-label::before { background: rgba(245, 240, 235, 0.4); }
+  .retained .section-heading { color: var(--bg); }
+  .retained .section-body { color: rgba(245, 240, 235, 0.65); }
+
+  .packages {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 4rem;
+  }
+
+  .package {
+    padding: 3rem 2.5rem;
+    border: 1px solid rgba(245, 240, 235, 0.12);
+    position: relative;
+    transition: all 0.4s ease;
+  }
+
+  .package:hover {
+    border-color: rgba(245, 240, 235, 0.3);
+    background: rgba(245, 240, 235, 0.04);
+  }
+
+  .package-featured {
+    border-color: rgba(245, 240, 235, 0.3);
+    background: rgba(245, 240, 235, 0.06);
+  }
+
+  .package-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(245, 240, 235, 0.4);
+    margin-bottom: 1rem;
+  }
+
+  .package h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 400;
+    margin-bottom: 0.5rem;
+    color: var(--bg);
+  }
+
+  .package-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    color: rgba(245, 240, 235, 0.5);
+    margin-bottom: 2rem;
+    font-weight: 300;
+    font-style: italic;
+  }
+
+  .package-features {
+    list-style: none;
+    margin-bottom: 2.5rem;
+  }
+
+  .package-features li {
+    font-size: 0.85rem;
+    color: rgba(245, 240, 235, 0.6);
+    padding: 0.6rem 0;
+    border-bottom: 1px solid rgba(245, 240, 235, 0.06);
+    font-weight: 300;
+  }
+
+  .package-features li:last-child { border-bottom: none; }
+
+  .package-cta {
+    display: inline-block;
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--bg);
+    border: 1px solid rgba(245, 240, 235, 0.3);
+    padding: 0.75rem 2rem;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    font-weight: 400;
+  }
+
+  .package-cta:hover {
+    background: var(--bg);
+    color: var(--ink);
+  }
+
+  /* ---- HOW WE WORK ---- */
+  .how-we-work {
+    background: var(--bg-warm);
+    border-top: 1px solid var(--rule);
+  }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 3rem;
+    margin-top: 4rem;
+  }
+
+  .step {
+    position: relative;
+  }
+
+  .step-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    font-weight: 300;
+    color: var(--bg-deep);
+    margin-bottom: 1rem;
+    line-height: 1;
+  }
+
+  .step h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 400;
+    margin-bottom: 0.8rem;
+  }
+
+  .step p {
+    font-size: 0.85rem;
+    line-height: 1.7;
+    color: var(--ink-soft);
+    font-weight: 300;
+  }
+
+  /* ---- BELIEFS ---- */
+  .beliefs {
+    background: var(--cream);
+    border-top: 1px solid var(--rule);
+  }
+
+  .belief-list {
+    margin-top: 4rem;
+    max-width: 800px;
+  }
+
+  .belief {
+    padding: 2.5rem 0;
+    border-bottom: 1px solid var(--rule);
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  .belief h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.35rem;
+    font-weight: 400;
+  }
+
+  .belief p {
+    font-size: 0.9rem;
+    line-height: 1.75;
+    color: var(--ink-soft);
+    font-weight: 300;
+  }
+
+  /* ---- CTA SECTION ---- */
+  .cta-section {
+    background: var(--bg);
+    text-align: center;
+    padding: 10rem 3rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .cta-section .section-heading {
+    margin: 0 auto 1.5rem;
+    max-width: 600px;
+  }
+
+  .cta-section .section-body {
+    margin: 0 auto 3rem;
+    text-align: center;
+    max-width: 480px;
+  }
+
+  .cta-btn {
+    display: inline-block;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--bg);
+    background: var(--ink);
+    padding: 1rem 3rem;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    font-weight: 400;
+  }
+
+  .cta-btn:hover {
+    background: var(--ink-soft);
+  }
+
+  /* ---- FOOTER ---- */
+  footer {
+    background: var(--ink);
+    color: var(--bg);
+    padding: 5rem 3rem 3rem;
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 4rem;
+    margin-bottom: 5rem;
+  }
+
+  .footer-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 400;
+    margin-bottom: 1.5rem;
+  }
+
+  .footer-tagline {
+    font-size: 0.88rem;
+    color: rgba(245, 240, 235, 0.5);
+    line-height: 1.7;
+    font-weight: 300;
+    max-width: 300px;
+  }
+
+  .footer-col h5 {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(245, 240, 235, 0.35);
+    margin-bottom: 1.5rem;
+    font-weight: 400;
+  }
+
+  .footer-col a {
+    display: block;
+    font-size: 0.88rem;
+    color: rgba(245, 240, 235, 0.6);
+    text-decoration: none;
+    margin-bottom: 0.75rem;
+    font-weight: 300;
+    transition: color 0.3s;
+  }
+
+  .footer-col a:hover { color: var(--bg); }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(245, 240, 235, 0.1);
+    padding-top: 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-bottom span {
+    font-size: 0.75rem;
+    color: rgba(245, 240, 235, 0.3);
+    font-weight: 300;
+  }
+
+  /* ---- ANIMATIONS ---- */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .stagger-1 { transition-delay: 0.1s; }
+  .stagger-2 { transition-delay: 0.2s; }
+  .stagger-3 { transition-delay: 0.3s; }
+  .stagger-4 { transition-delay: 0.4s; }
+
+  /* ---- RESPONSIVE ---- */
+  @media (max-width: 1024px) {
+    .philosophy-grid,
+    .packages { grid-template-columns: 1fr 1fr; }
+    .steps { grid-template-columns: 1fr 1fr; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      justify-content: flex-end;
+    }
+    .nav-links a {
+      font-size: 0.7rem;
+    }
+    section { padding: 5rem 1.5rem; }
+    .hero { padding: 0 1.5rem 4rem; }
+    .hero::before { width: 100%; opacity: 0.3; }
+    .philosophy-grid,
+    .packages,
+    .steps { grid-template-columns: 1fr; }
+    .section-heading,
+    .section-body {
+      max-width: 100%;
+    }
+    .packages {
+      gap: 1.5rem;
+    }
+    .package {
+      padding: 2.5rem 1.75rem;
+    }
+    .belief { grid-template-columns: 1fr; gap: 0.75rem; }
+    .footer-top { grid-template-columns: 1fr; gap: 2rem; }
+    .footer-bottom { flex-direction: column; gap: 1rem; }
+    .hero-scroll { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Black Atelier <span>Strategy · Retained</span></a>
+  <ul class="nav-links">
+    <li><a href="#philosophy">Philosophy</a></li>
+    <li><a href="#retained">Packages</a></li>
+    <li><a href="#how">Process</a></li>
+    <li><a href="#contact" class="nav-cta">Book a dialogue</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <p class="hero-eyebrow fade-up">Management consultancy for the new era</p>
+    <h1 class="fade-up stagger-1">Your strategy partner.<br><em>Retained, not rented.</em></h1>
+    <p class="hero-sub fade-up stagger-2">We replace the traditional project-by-project consultancy model with a retained partnership — giving you continuous access to senior strategic minds, augmented by the most advanced tools of our time.</p>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- PHILOSOPHY -->
+<section class="philosophy" id="philosophy">
+  <div class="section-label fade-up">Our conviction</div>
+  <h2 class="section-heading fade-up">The consultancy model is broken. We're building what comes next.</h2>
+  <p class="section-body fade-up">For decades, management consulting has operated on the same premise: sell hours, deliver decks, and move on. We believe the future demands something different — deep, continuous partnership with leaders who face compounding complexity. Not a project. A relationship.</p>
+
+  <div class="philosophy-grid">
+    <div class="philosophy-item fade-up">
+      <h3>Retained, not transactional</h3>
+      <p>Traditional firms optimize for billable hours. We optimize for your outcomes. Our retained model means we're invested in your long-term success, not in extending engagements. You get a fixed monthly partnership — predictable, transparent, always-on.</p>
+    </div>
+    <div class="philosophy-item fade-up stagger-1">
+      <h3>Senior minds and an army of doers</h3>
+      <p>Every engagement is shaped by seasoned business minds and delivered with a focused execution bench. No pyramids. No leverage models. No juniors learning on your budget. We build the plan and team around your needs — so you get collective expertise that actually moves the work forward.</p>
+    </div>
+    <div class="philosophy-item fade-up stagger-2">
+      <h3>AI-augmented, human-led</h3>
+      <p>We use AI not as a gimmick, but as a force multiplier. Advanced analysis, accelerated research, and real-time synthesis — all in service of sharper human judgment. This lets a small team of senior consultants deliver what used to require an army.</p>
+    </div>
+    <div class="philosophy-item fade-up stagger-3">
+      <h3>Nordic in spirit</h3>
+      <p>Our approach is rooted in Scandinavian values: directness, trust, collaboration, and a fundamental respect for your time and intelligence. No theatre. No vanity decks. Just clear thinking aimed at what actually matters.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- RETAINED MODEL / PACKAGES -->
+<section class="retained" id="retained">
+  <div class="section-label fade-up">The retained model</div>
+  <h2 class="section-heading fade-up">Predictable investment.<br>Continuous impact.</h2>
+  <p class="section-body fade-up">No timesheets. No scope creep negotiations. No surprise invoices. Choose the level of partnership that matches your ambition, and know exactly what you're investing — every month.</p>
+
+  <div class="packages">
+    <div class="package fade-up">
+      <div class="package-label">Foundation</div>
+      <h3>Counsel</h3>
+      <p class="package-price">40 000 SEK / month</p>
+      <ul class="package-features">
+        <li>Dedicated senior strategy partner for the CEO and leadership team</li>
+        <li>Up to 20 hours per month across analysis, decision support, and strategic counsel</li>
+        <li>Flexible focus across the priorities you set — without new proposals every time they shift</li>
+        <li>Access to a small expert bench for targeted tasks you don't have in-house</li>
+        <li>Asynchronous access via secure channel for quick questions and material reviews</li>
+        <li>Ideal when you want ongoing sparring, not a full project team</li>
+      </ul>
+      <a href="#contact" class="package-cta">Start a conversation</a>
+    </div>
+
+    <div class="package package-featured fade-up stagger-1">
+      <div class="package-label">Most chosen</div>
+      <h3>Partner</h3>
+      <p class="package-price">From 80 000 SEK / month</p>
+      <ul class="package-features">
+        <li>Everything in Counsel, plus a senior-led strategy team on call</li>
+        <li>Up to 60 hours of hands-on strategic and analytical work per month</li>
+        <li>Joint backlog of initiatives that we prioritise together with the CEO and leadership team</li>
+        <li>Ability to move capacity between focus areas — from market analysis to organisation, product, or commercial work</li>
+        <li>Board- and ExCo-ready materials, workshops, and decision forums</li>
+        <li>Ideal when you want a team of resources you otherwise wouldn't have access to</li>
+      </ul>
+      <a href="#contact" class="package-cta">Start a conversation</a>
+    </div>
+
+    <div class="package fade-up stagger-2">
+      <div class="package-label">Enterprise</div>
+      <h3>Atelier</h3>
+      <p class="package-price">Custom — let's talk</p>
+      <ul class="package-features">
+        <li>Everything in Partner</li>
+        <li>Dedicated multi-disciplinary team</li>
+        <li>Unlimited strategic access</li>
+        <li>Embedded work alongside your leadership</li>
+        <li>AI capability building for your organisation</li>
+        <li>Ideal for large-scale transformation &amp; M&amp;A</li>
+      </ul>
+      <a href="#contact" class="package-cta">Start a conversation</a>
+    </div>
+  </div>
+</section>
+
+<!-- HOW WE WORK -->
+<section class="how-we-work" id="how">
+  <div class="section-label fade-up">How we work</div>
+  <h2 class="section-heading fade-up">From first conversation<br>to lasting partnership</h2>
+
+  <div class="steps">
+    <div class="step fade-up">
+      <div class="step-num">01</div>
+      <h4>Diagnostic Dialogue</h4>
+      <p>We begin with a candid conversation about where you are, where you want to go, and what's standing in the way. No sales pitch — just an honest assessment of fit.</p>
+    </div>
+    <div class="step fade-up stagger-1">
+      <div class="step-num">02</div>
+      <h4>Strategic Scoping</h4>
+      <p>We design a retained engagement shaped around your reality — not a template. Together we define focus areas, cadence, and what success looks like in three, six, and twelve months.</p>
+    </div>
+    <div class="step fade-up stagger-2">
+      <div class="step-num">03</div>
+      <h4>Active Partnership</h4>
+      <p>We work alongside you — not from a distance. Strategic working sessions, asynchronous counsel, AI-powered analysis, and deliverables that move the needle. Continuously.</p>
+    </div>
+    <div class="step fade-up stagger-3">
+      <div class="step-num">04</div>
+      <h4>Evolving Together</h4>
+      <p>As your challenges evolve, so does our work. The retained model flexes with you — no re-scoping, no new proposals. We grow as your strategic needs grow.</p>
+    </div>
+  </div>
+</section>
+
+<!-- BELIEFS -->
+<section class="beliefs" id="beliefs">
+  <div class="section-label fade-up">What we believe</div>
+  <h2 class="section-heading fade-up">Principles, not platitudes</h2>
+
+  <div class="belief-list">
+    <div class="belief fade-up">
+      <h4>Strategy is a conversation, not a document</h4>
+      <p>The best strategies emerge from ongoing dialogue — tested, refined, and adapted in real time. A retained relationship makes this possible. A one-off project never can.</p>
+    </div>
+    <div class="belief fade-up">
+      <h4>AI changes the economics, not the thinking</h4>
+      <p>AI lets us work faster, analyse deeper, and cover more ground. But the strategic judgment, the pattern recognition, the courage to challenge — that's irreducibly human. We use AI to amplify craft, never to replace it.</p>
+    </div>
+    <div class="belief fade-up">
+      <h4>Small teams, outsized impact</h4>
+      <p>The consulting pyramid exists to serve the firm, not the client. We've left that behind. Our model puts experienced people on your problem from day one — and uses technology to give them superpowers.</p>
+    </div>
+    <div class="belief fade-up">
+      <h4>Transparency is non-negotiable</h4>
+      <p>Fixed pricing. Honest assessments. No artificial complexity to justify fees. If we're not the right partner, we'll tell you. If the answer is simpler than you think, we won't pretend otherwise.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <div class="section-label fade-up" style="justify-content: center;">
+    <span>Let's begin</span>
+  </div>
+  <h2 class="section-heading fade-up" style="text-align: center;">Ready for a different kind of consultancy?</h2>
+  <p class="section-body fade-up" style="text-align: center;">We begin every relationship with an open, no-commitment conversation. Tell us what you're facing — and we'll tell you honestly whether we can help.</p>
+  <a href="mailto:hello@blackatelier.se" class="cta-btn fade-up">Book a diagnostic dialogue</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand">Black Atelier</div>
+      <p class="footer-tagline">Management consultancy, retained. For leaders navigating complexity in the age of AI.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Navigate</h5>
+      <a href="#philosophy">Philosophy</a>
+      <a href="#retained">Packages</a>
+      <a href="#how">Process</a>
+    </div>
+    <div class="footer-col">
+      <h5>Connect</h5>
+      <a href="mailto:hello@blackatelier.se">hello@blackatelier.se</a>
+      <a href="#">LinkedIn</a>
+    </div>
+    <div class="footer-col">
+      <h5>Based in</h5>
+      <a href="#">Stockholm, Sweden</a>
+      <a href="#">Serving the Nordics &amp; beyond</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Black Atelier AB. All rights reserved.</span>
+    <span>Strategy. Retained.</span>
+  </div>
+</footer>
+
+<script>
+  // Intersection Observer for fade-up animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
